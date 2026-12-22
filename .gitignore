@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/Sistema-De-Facturacion-Ventas/Informe_BaseDeDatos_Sistema_Facturacion.docx
+/Sistema-De-Facturacion-Ventas/Informe_IEEE_BaseDeDatos.docx
