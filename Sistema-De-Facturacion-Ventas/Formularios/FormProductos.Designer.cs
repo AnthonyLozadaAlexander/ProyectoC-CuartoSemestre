@@ -56,7 +56,7 @@
             // 
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Font = new System.Drawing.Font("Cascadia Code SemiBold", 15.70909F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitulo.Location = new System.Drawing.Point(154, 20);
+            this.lblTitulo.Location = new System.Drawing.Point(299, 19);
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.Size = new System.Drawing.Size(490, 32);
             this.lblTitulo.TabIndex = 0;
@@ -66,7 +66,7 @@
             // 
             this.label1.BackColor = System.Drawing.Color.Black;
             this.label1.Font = new System.Drawing.Font("Cascadia Code SemiBold", 15.70909F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(130, 66);
+            this.label1.Location = new System.Drawing.Point(275, 65);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(536, 2);
             this.label1.TabIndex = 1;
@@ -94,21 +94,21 @@
             this.grpProducto.Font = new System.Drawing.Font("Cascadia Code SemiBold", 11.78182F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpProducto.Location = new System.Drawing.Point(30, 83);
             this.grpProducto.Name = "grpProducto";
-            this.grpProducto.Size = new System.Drawing.Size(764, 553);
+            this.grpProducto.Size = new System.Drawing.Size(1044, 553);
             this.grpProducto.TabIndex = 2;
             this.grpProducto.TabStop = false;
             this.grpProducto.Text = "DATOS DEL PRODUCTO";
             // 
             // txtStock
             // 
-            this.txtStock.Location = new System.Drawing.Point(495, 111);
+            this.txtStock.Location = new System.Drawing.Point(807, 101);
             this.txtStock.Name = "txtStock";
             this.txtStock.Size = new System.Drawing.Size(161, 28);
             this.txtStock.TabIndex = 16;
             // 
             // txtPrecio
             // 
-            this.txtPrecio.Location = new System.Drawing.Point(152, 148);
+            this.txtPrecio.Location = new System.Drawing.Point(436, 55);
             this.txtPrecio.Name = "txtPrecio";
             this.txtPrecio.Size = new System.Drawing.Size(134, 28);
             this.txtPrecio.TabIndex = 15;
@@ -130,7 +130,7 @@
             // cboCategoria
             // 
             this.cboCategoria.FormattingEnabled = true;
-            this.cboCategoria.Location = new System.Drawing.Point(495, 51);
+            this.cboCategoria.Location = new System.Drawing.Point(807, 41);
             this.cboCategoria.Name = "cboCategoria";
             this.cboCategoria.Size = new System.Drawing.Size(161, 32);
             this.cboCategoria.TabIndex = 12;
@@ -139,7 +139,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Cascadia Code SemiBold", 13.74545F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(357, 55);
+            this.label7.Location = new System.Drawing.Point(669, 45);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(132, 28);
             this.label7.TabIndex = 11;
@@ -149,7 +149,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Cascadia Code SemiBold", 13.74545F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(405, 111);
+            this.label6.Location = new System.Drawing.Point(717, 101);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(84, 28);
             this.label6.TabIndex = 10;
@@ -169,7 +169,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Cascadia Code SemiBold", 13.74545F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(60, 148);
+            this.label4.Location = new System.Drawing.Point(344, 55);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(96, 28);
             this.label4.TabIndex = 8;
@@ -205,7 +205,7 @@
             // 
             // btnLimpiar
             // 
-            this.btnLimpiar.Location = new System.Drawing.Point(545, 200);
+            this.btnLimpiar.Location = new System.Drawing.Point(807, 200);
             this.btnLimpiar.Name = "btnLimpiar";
             this.btnLimpiar.Size = new System.Drawing.Size(161, 40);
             this.btnLimpiar.TabIndex = 4;
@@ -215,7 +215,7 @@
             // 
             // btnEliminar
             // 
-            this.btnEliminar.Location = new System.Drawing.Point(383, 200);
+            this.btnEliminar.Location = new System.Drawing.Point(591, 200);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(156, 40);
             this.btnEliminar.TabIndex = 3;
@@ -225,7 +225,7 @@
             // 
             // btnActualizar
             // 
-            this.btnActualizar.Location = new System.Drawing.Point(203, 200);
+            this.btnActualizar.Location = new System.Drawing.Point(341, 200);
             this.btnActualizar.Name = "btnActualizar";
             this.btnActualizar.Size = new System.Drawing.Size(174, 40);
             this.btnActualizar.TabIndex = 2;
@@ -235,7 +235,7 @@
             // 
             // btnGuardar
             // 
-            this.btnGuardar.Location = new System.Drawing.Point(40, 200);
+            this.btnGuardar.Location = new System.Drawing.Point(105, 200);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(157, 40);
             this.btnGuardar.TabIndex = 1;
@@ -256,7 +256,7 @@
             this.dvgProductos.Location = new System.Drawing.Point(65, 313);
             this.dvgProductos.Name = "dvgProductos";
             this.dvgProductos.RowHeadersWidth = 47;
-            this.dvgProductos.Size = new System.Drawing.Size(624, 224);
+            this.dvgProductos.Size = new System.Drawing.Size(930, 224);
             this.dvgProductos.TabIndex = 0;
             // 
             // Codigo
@@ -304,7 +304,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(850, 678);
+            this.ClientSize = new System.Drawing.Size(1104, 678);
             this.Controls.Add(this.grpProducto);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblTitulo);
