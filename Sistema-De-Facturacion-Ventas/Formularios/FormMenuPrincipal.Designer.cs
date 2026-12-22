@@ -167,7 +167,6 @@
             this.pnlCardVentas.Name = "pnlCardVentas";
             this.pnlCardVentas.Size = new System.Drawing.Size(219, 110);
             this.pnlCardVentas.TabIndex = 4;
-            this.pnlCardVentas.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlCardVentas_Paint);
             // 
             // txtVentas
             // 
@@ -182,7 +181,6 @@
             this.txtVentas.TabIndex = 8;
             this.txtVentas.TabStop = false;
             this.txtVentas.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtVentas.TextChanged += new System.EventHandler(this.txtVentas_TextChanged);
             // 
             // txtUsuario
             // 
@@ -195,7 +193,6 @@
             this.txtUsuario.Size = new System.Drawing.Size(298, 28);
             this.txtUsuario.TabIndex = 5;
             this.txtUsuario.TabStop = false;
-            this.txtUsuario.TextChanged += new System.EventHandler(this.txtUsuario_TextChanged);
             // 
             // txtRol
             // 
@@ -208,7 +205,6 @@
             this.txtRol.Size = new System.Drawing.Size(238, 28);
             this.txtRol.TabIndex = 7;
             this.txtRol.TabStop = false;
-            this.txtRol.TextChanged += new System.EventHandler(this.txtRol_TextChanged);
             // 
             // txtFecha
             // 
@@ -223,7 +219,6 @@
             this.txtFecha.TabIndex = 10;
             this.txtFecha.TabStop = false;
             this.txtFecha.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.txtFecha.TextChanged += new System.EventHandler(this.txtFecha_TextChanged);
             // 
             // tmrReloj
             // 
@@ -239,7 +234,6 @@
             this.lblDashboard.Size = new System.Drawing.Size(229, 52);
             this.lblDashboard.TabIndex = 1;
             this.lblDashboard.Text = "Dashboard";
-            this.lblDashboard.Click += new System.EventHandler(this.lblDashboard_Click);
             // 
             // lblProductos
             // 
@@ -270,7 +264,6 @@
             this.lblFecha.Size = new System.Drawing.Size(84, 28);
             this.lblFecha.TabIndex = 9;
             this.lblFecha.Text = "Fecha:";
-            this.lblFecha.Click += new System.EventHandler(this.lblFecha_Click);
             // 
             // lblUsuario
             // 
@@ -301,7 +294,6 @@
             this.lblClientes.Size = new System.Drawing.Size(108, 28);
             this.lblClientes.TabIndex = 12;
             this.lblClientes.Text = "Clientes";
-            this.lblClientes.Click += new System.EventHandler(this.label1_Click_1);
             // 
             // lblVentas
             // 

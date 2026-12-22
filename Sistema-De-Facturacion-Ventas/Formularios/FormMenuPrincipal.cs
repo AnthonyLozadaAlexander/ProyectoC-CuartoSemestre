@@ -168,49 +168,5 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
 
             ActualizarDashboard();
         }
-
-        private void lblDashboard_Click(object sender, EventArgs e) {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e) {
-
-        }
-
-        private void txtVentas_TextChanged(object sender, EventArgs e) {
-
-        }
-
-        private void pnlCardVentas_Paint(object sender, PaintEventArgs e) {
-
-        }
-
-        private void txtFecha_TextChanged(object sender, EventArgs e) {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e) {
-
-        }
-
-        private void lblFecha_Click(object sender, EventArgs e) {
-
-        }
-
-        private void txtRol_TextChanged(object sender, EventArgs e) {
-
-        }
-
-        private void txtUsuario_TextChanged(object sender, EventArgs e) {
-
-        }
-
-        private void label1_Click_1(object sender, EventArgs e) {
-
-        }
-
-        private void label1_Click_2(object sender, EventArgs e) {
-
-        }
     }
 }
