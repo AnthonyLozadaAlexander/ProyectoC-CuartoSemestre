@@ -48,8 +48,7 @@ namespace Sistema_De_Facturacion_Ventas {
 
             try
             {
-                Usuario encontrado = RepositorioDatos.Usuarios
-                    .FirstOrDefault(x => x.Username == usuario && x.Password == clave);
+                Usuario encontrado = RepositorioDatos.ValidarUsuario(usuario, clave);
 
                 if (encontrado == null)
                 {

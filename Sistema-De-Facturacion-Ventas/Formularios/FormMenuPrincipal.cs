@@ -8,6 +8,7 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
     public partial class FormMenuPrincipal : Form {
         public FormMenuPrincipal() {
             InitializeComponent();
+            MaximizeBox = true;
             this.ControlBox = false; // Oculta los botones de minimizar, maximizar y cerrar.
             ocultarLabels(); // Oculta los labels del dashboard hasta que se cargue el formulario.
         }   
@@ -33,14 +34,17 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
 
             ocultarLabels();
 
-            txtProductos.Text = RepositorioDatos.Productos.Count.ToString();
-            txtClientes.Text = RepositorioDatos.Clientes.Count.ToString();
+            try {
+                txtProductos.Text = RepositorioDatos.ContarProductosActivos().ToString();
+                txtClientes.Text = RepositorioDatos.ContarClientesActivos().ToString();
 
-            decimal ventasHoy = RepositorioDatos.Facturas
-                .Where(f => f.Estado == "Activa" && f.FechaEmision.Date == DateTime.Today)
-                .Sum(f => f.Total);
-
-            txtVentas.Text = "$ " + ventasHoy.ToString("N2");
+                decimal ventasHoy = RepositorioDatos.ObtenerVentasHoy();
+                txtVentas.Text = "$ " + ventasHoy.ToString("N2");
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Error al cargar métricas desde la base de datos: " + ex.Message,
+                    "Error de base de datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // Abre un formulario hijo dentro del MDI. Si ya está abierto, solo lo activa.

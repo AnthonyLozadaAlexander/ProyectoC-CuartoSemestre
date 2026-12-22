@@ -10,6 +10,7 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
 {
     public partial class FormClientes : Form
     {
+        private List<Cliente> _clientesCache = new List<Cliente>();
 
         public FormClientes()
         {
@@ -30,7 +31,8 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
 
         private void cargarClientesTabla()
         {
-            cargarClientes(RepositorioDatos.Clientes);
+            _clientesCache = RepositorioDatos.ListarClientes();
+            cargarClientes(_clientesCache);
         }
 
         // Carga en la tabla una lista (completa o filtrada por el buscador)
@@ -132,13 +134,13 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
 
         private bool verificarDuplicadoCedula(string cedula)
         {
-            return RepositorioDatos.Clientes.Any(c => c.CedulaRuc.Equals(cedula, StringComparison.OrdinalIgnoreCase));
+            return RepositorioDatos.ExisteCedulaCliente(cedula);
         }
 
         private bool verificarDuplicadoTelefono(string telefono)
         {
             if (String.IsNullOrWhiteSpace(telefono)) return false;
-            return RepositorioDatos.Clientes.Any(c => c.Telefono.Equals(telefono, StringComparison.OrdinalIgnoreCase));
+            return RepositorioDatos.BuscarClientePorTelefono(telefono) != null;
         }
 
         // ============ VALIDADOR CENTRAL ============
@@ -214,7 +216,7 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
             if (verificarDuplicadoTelefono(telefono))
             {
                 // Permitir conservar el MISMO teléfono al modificar (es el dueño actual)
-                Cliente dueno = RepositorioDatos.Clientes.FirstOrDefault(c => c.Telefono == telefono);
+                Cliente dueno = RepositorioDatos.BuscarClientePorTelefono(telefono);
                 bool esElMismo = !esRegistro && dueno != null && dueno.CedulaRuc == cedula;
                 if (!esElMismo)
                 {
@@ -245,9 +247,8 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
 
             Cliente nuevo = new Cliente(txtCedula.Text.Trim(), txtNombres.Text.Trim(), txtApellidos.Text.Trim(),
                 txtDireccion.Text.Trim(), txtTelefono.Text.Trim(), txtEmail.Text.Trim());
-            RepositorioDatos.Clientes.Add(nuevo);
+            RepositorioDatos.InsertarCliente(nuevo);
 
-            agregarClienteTabla(nuevo);
             limpiarCampos();
             MessageBox.Show("Cliente registrado correctamente.", "Información",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -286,7 +287,7 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
                 cliente.Telefono = txtTelefono.Text.Trim();
                 cliente.Email = txtEmail.Text.Trim();
 
-                cargarClientes(listaVisibleEnTabla());
+                RepositorioDatos.ActualizarCliente(cliente);
                 limpiarCampos();
                 MessageBox.Show("Cliente actualizado correctamente.", "Información",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -317,8 +318,7 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
 
             if (consulta == DialogResult.Yes)
             {
-                RepositorioDatos.Clientes.Remove(cliente);
-                cargarClientes(listaVisibleEnTabla());
+                RepositorioDatos.EliminarCliente(cliente.CedulaRuc);
                 limpiarCampos();
                 MessageBox.Show("Cliente eliminado correctamente.", "Información",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -397,10 +397,10 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
 
             if (String.IsNullOrWhiteSpace(texto))
             {
-                return RepositorioDatos.Clientes;
+                return _clientesCache;
             }
 
-            return RepositorioDatos.Clientes
+            return _clientesCache
                 .Where(c => c.CedulaRuc.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0
                          || c.Nombres.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0
                          || c.Apellidos.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0)

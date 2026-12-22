@@ -81,7 +81,7 @@
             this.lblError.BackColor = System.Drawing.Color.Transparent;
             this.lblError.Font = new System.Drawing.Font("Cascadia Code SemiBold", 13.74545F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblError.ForeColor = System.Drawing.Color.Red;
-            this.lblError.Location = new System.Drawing.Point(519, 598);
+            this.lblError.Location = new System.Drawing.Point(567, 598);
             this.lblError.Name = "lblError";
             this.lblError.Size = new System.Drawing.Size(216, 28);
             this.lblError.TabIndex = 5;

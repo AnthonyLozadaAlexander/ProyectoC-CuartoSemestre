@@ -12,6 +12,9 @@ using Sistema_De_Facturacion_Ventas.Modelos;
 
 namespace Sistema_De_Facturacion_Ventas.Formularios {
     public partial class FormProductos : Form {
+        private List<Producto> _productosCache = new List<Producto>();
+        private List<Categoria> _categoriasCache = new List<Categoria>();
+
         public FormProductos() {
             InitializeComponent();
             CenterToScreen();
@@ -26,15 +29,15 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
         }
 
         private void cargarProductosTabla() {
-            dvgProductos.Rows.Clear(); // limpiar la tabla antes de cargar los productos
-            foreach(Producto p in RepositorioDatos.Productos) {
-                agregarProductoTabla(p);
-            }
+            _productosCache = RepositorioDatos.ListarProductos();
+            cargarProductos(_productosCache);
         }
 
         // Configurar el ComboBox con las categorías disponibles
         private void configurarComboBox() {
-            foreach (Categoria c in RepositorioDatos.Categorias) {
+            _categoriasCache = RepositorioDatos.ListarCategorias();
+            cboCategoria.Items.Clear();
+            foreach (Categoria c in _categoriasCache) {
                 cboCategoria.Items.Add(c.IdCategoria.ToString());
             }
         }
@@ -53,12 +56,12 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
 
         // Verificar si un producto con el código ingresado ya existe en la lista de productos
         private bool verificarDuplicadoCodigo(String codigo) {
-            return RepositorioDatos.Productos.Any(p => p.Codigo.Equals(codigo, StringComparison.OrdinalIgnoreCase));
+            return RepositorioDatos.ExisteCodigoProducto(codigo);
         }
 
         // Verificar si un producto con el código ingresado ya existe en la lista de productos
         private bool verificarExisteCodigo(String codigo) {
-            return RepositorioDatos.Productos.Any(p => p.Codigo.Equals(codigo, StringComparison.OrdinalIgnoreCase));
+            return RepositorioDatos.BuscarProducto(codigo) != null;
         }
         // Manejar el evento de clic del botón "Guardar" para agregar un nuevo producto
         private void btnGuardar_Click(object sender, EventArgs e) {
@@ -94,11 +97,11 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
                 return;
             }
 
-            int idCategoria = RepositorioDatos.Categorias[categoriaSeleccionada].IdCategoria; // Obtenemos el id de la categoria seleccionada
+            int idCategoria = _categoriasCache[categoriaSeleccionada].IdCategoria; // Obtenemos el id de la categoria seleccionada
 
             Producto p = new Producto(codigo, nombre, precio, stock, idCategoria); // Creamos un nuevo producto con los datos ingresados
-            RepositorioDatos.Productos.Add(p);
-            agregarProductoTabla(p);
+            RepositorioDatos.InsertarProducto(p);
+            cargarProductosTabla();
             limpiarCampos();
         }
 
@@ -141,14 +144,13 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
 
             if (verificarExisteCodigo(codigo)) {
                 productoBuscado = RepositorioDatos.BuscarProducto(codigo);
-                int index = RepositorioDatos.Productos.IndexOf(productoBuscado);
                 productoBuscado.Nombre = nombre;
                 productoBuscado.PrecioUnitario = precio;
                 productoBuscado.Stock = stock;
-                productoBuscado.IdCategoria = RepositorioDatos.Categorias[cboCategoria.SelectedIndex].IdCategoria;
+                productoBuscado.IdCategoria = _categoriasCache[cboCategoria.SelectedIndex].IdCategoria;
 
-                cargarProductos(listaVisibleEnTabla()); // Actualizar la tabla con los productos filtrados
-                dvgProductos.Rows[index].Selected = true; // Seleccionar la fila actualizada en la tabla
+                RepositorioDatos.ActualizarProducto(productoBuscado);
+                cargarProductosTabla();
                 limpiarCampos(); // Limpiar los campos después de la actualización
                 MessageBox.Show("Actualizacion Exitosa", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information); // Mostrar mensaje de éxito
 
@@ -177,8 +179,8 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
                     DialogResult consulta = MessageBox.Show("¿Está seguro de eliminar el producto?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if(consulta == DialogResult.Yes) {
-                        RepositorioDatos.Productos.Remove(pBuscado);
-                        cargarProductos(listaVisibleEnTabla());
+                        RepositorioDatos.EliminarProducto(pBuscado.Codigo);
+                        cargarProductosTabla();
                         MessageBox.Show($"Producto {pBuscado.Nombre} {Environment.NewLine} eliminado correctamente.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         limpiarCampos();
                     }
@@ -208,12 +210,12 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
             string texto = txtBuscar.Text.Trim();
 
             if (String.IsNullOrWhiteSpace(texto)) {
-                pr = RepositorioDatos.Productos;
+                pr = _productosCache;
             }
             else {
 
                 // filtrar los productos por código o nombre que contengan el texto ingresado (ignorando mayúsculas y minúsculas)
-                pr = RepositorioDatos.Productos.Where(p => p.Codigo.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0
+                pr = _productosCache.Where(p => p.Codigo.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0
                     || p.Nombre.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
             }
 

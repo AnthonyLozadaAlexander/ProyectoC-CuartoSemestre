@@ -46,7 +46,7 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
         {
             
             cboProductos.Items.Clear();
-            foreach (Producto p in RepositorioDatos.Productos)
+            foreach (Producto p in RepositorioDatos.ListarProductos())
                 cboProductos.Items.Add(p);
 
             if (cboProductos.Items.Count > 0)
@@ -311,7 +311,7 @@ namespace Sistema_De_Facturacion_Ventas.Formularios
 
                 IniciarNuevaFactura();
             }
-            catch (InvalidOperationException ex)
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "No se pudo emitir la factura",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);

@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -46,6 +47,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Datos\ConexionBD.cs" />
     <Compile Include="Datos\RepositorioDatos.cs" />
     <Compile Include="Datos\Sesion.cs" />
     <Compile Include="Formularios\FormClientes.cs">
@@ -140,6 +142,7 @@
     <Content Include="Images\Fondos\Dashboard Fondo.jpg" />
     <Content Include="Images\Fondos\Pantalla de inicio para sistema de ventas%281%29.png" />
     <Content Include="Images\Fondos\Pantalla de inicio para sistema de ventas.png" />
+    <Content Include="SQL\CrearBaseDeDatos.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

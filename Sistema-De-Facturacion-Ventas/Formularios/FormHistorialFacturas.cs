@@ -59,20 +59,8 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
             string texto = txtBuscar.Text.Trim();
             string estado = cboEstado.SelectedItem.ToString();
 
-            //aplicamos LINQ se unen los 3 filtros la Fecha, el Texto y el Estado
-            //buscamos en el RepositorioDatos usamos LINQ el .Where
-            facturas = RepositorioDatos.Facturas.Where(f =>
-            f.FechaEmision >= desde && f.FechaEmision <= hasta &&
-            (texto == ""
-            || f.NumeroFactura.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0
-            || (f.ClienteAsociado != null && f.ClienteAsociado.CedulaRuc.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0)) &&
-
-
-            (estado == "Todas"
-            || (estado == "Activas" && f.Estado == "Activa")
-            || (estado == "Anuladas" && f.Estado == "Anulada")))
-
-            .OrderByDescending(f => f.FechaEmision).ToList();
+            // Consulta filtrada directamente en SQL Server
+            facturas = RepositorioDatos.ListarFacturas(desde, hasta, texto, estado);
 
 
             //se limpia y se llena la tabla principal la maestra
@@ -167,9 +155,9 @@ namespace Sistema_De_Facturacion_Ventas.Formularios {
                 FormMenuPrincipal menu = MdiParent as FormMenuPrincipal;
                 if (menu != null) menu.ActualizarDashboard();
 
-            } catch (InvalidOperationException ex)
+            } catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
